@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import {useMemo} from "react";
 import axios from "axios";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
 export default function Home() {
   const [formData, setFormData] = useState({
     name: "",
@@ -34,7 +36,7 @@ export default function Home() {
   // Fetch all users
   const fetchUsers = async () => {
     try {
-      const { data } = await axios.get("http://localhost:5000/api/users");
+      const { data } = await axios.get(`${API_URL}/api/users`);
       setUsers(data);
     } catch (error) {
       console.log(error);
@@ -51,9 +53,9 @@ export default function Home() {
 
     try {
       if (editId) {
-        await axios.put(`http://localhost:5000/api/users/${editId}`, formData);
+        await axios.put(`${API_URL}/api/users/${editId}`, formData);
       } else {
-        await axios.post("http://localhost:5000/api/users", formData);
+        await axios.post(`${API_URL}/api/users`, formData);
       }
 
       setFormData({
@@ -71,7 +73,7 @@ export default function Home() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/users/${id}`);
+      await axios.delete(`${API_URL}/api/users/${id}`);
       fetchUsers();
     } catch (error) {
       console.log(error);
